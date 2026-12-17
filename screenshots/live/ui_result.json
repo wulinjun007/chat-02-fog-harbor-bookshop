@@ -1,0 +1,92 @@
+{
+ "url": "https://wulinjun007.github.io/chat-02-fog-harbor-bookshop/",
+ "pass": 17,
+ "total": 17,
+ "res": [
+  {
+   "name": "台账：2 处冲突",
+   "ok": true,
+   "info": "6世界设定6角色5场景5声音3资产30故事提案10短剧9分镜2处冲突16条提醒"
+  },
+  {
+   "name": "台账卡片 65 张（全部类型）",
+   "ok": true,
+   "info": 65
+  },
+  {
+   "name": "搜索「钥匙」命中 SP022 与 SD002",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "L003 反查：条目 SD006、镜头 SB002-01 分开列出",
+   "ok": true,
+   "info": "WSG-L003 · 旧港码头雾中船影、缆绳、水声感；可复用：远景轮廓、近景绳结引用：WSG-SND003被条目引用（6）：WSG-SP010、WSG-SP01"
+  },
+  {
+   "name": "两张 AI 图已加载",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "冲突 = SP004 自愿 + C004 说法不一",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "分镜校验：演员表外角色 + 不存在场景都被指出",
+   "ok": true,
+   "info": "共 11 个镜头，2 处冲突，2 条提醒。K7 演员表/场景单WSG-SB003"
+  },
+  {
+   "name": "分镜校验：码头用书店声音被提醒",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "复用矩阵有镜头数格子",
+   "ok": true,
+   "info": "13 格"
+  },
+  {
+   "name": "新编号：下一个角色 WSG-C007",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "登记后台账多一条",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "资产取号按归属：WSG-A-L003-01",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "Fountain：SD002 含 EXT 与 INT 场景头",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "CSV 可下载",
+   "ok": true,
+   "info": "WSG-分镜表.csv"
+  },
+  {
+   "name": "axe WCAG A/AA 无违规",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "390px 宽无横向溢出",
+   "ok": true,
+   "info": "溢出 0px"
+  },
+  {
+   "name": "无脚本报错",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}
