@@ -1,0 +1,24 @@
+// node tests/core.test.js
+const C=require("../lib/core.js"), D=require("../data/seed.js"), fs=require("fs"), path=require("path");
+const res=[]; const t=(n,ok,info="")=>res.push({n,ok:!!ok,info});
+const r=C.check(D), errs=r.issues.filter(i=>i.level==="错误");
+t("对话原始设定查出 2 处冲突：SP004、C004", errs.length===2 && errs.some(i=>i.id==="SP004"&&i.rule==="K3") && errs.some(i=>i.id==="C004"&&i.rule==="K5"), errs.map(i=>i.rule+i.id).join());
+t("对话里的编号全部保留（6W 6C 5L 5SND 30SP 10SD）", ["W","C","L","SND","SP","SD"].every((k,i)=>Object.values(C.parse(D).items).filter(x=>x.type===k).length===[6,6,5,5,30,10][i]));
+t("SD001 的 5 个分镜与对话一致", C.parse(D).shots.filter(s=>s.sd==="SD001").length===5);
+t("A001 旧格式只提醒不报错", r.issues.some(i=>i.id==="A001"&&i.level==="提醒"));
+t("6 个未建档角色被提醒", r.issues.filter(i=>i.rule==="K4").length===6);
+t("下一个空号：C007 / SP031 / SND006", C.nextId(D,"C")==="C007"&&C.nextId(D,"SP")==="SP031"&&C.nextId(D,"SND")==="SND006");
+t("资产与分镜按归属取号", C.nextId(D,"A","C001")==="A-C001-02"&&C.nextId(D,"SB","SD002")==="SB002-05"&&C.nextId(D,"SB","SD003")==="SB003-01");
+const X=JSON.parse(JSON.stringify(D)); X.shots.push("SB003-01|L003|C002|SND001|码头采访老周"); X.shots.push("SB003-02|L009|C003|SND002|出租屋");
+const xi=C.check(X).issues.filter(i=>/^SB003/.test(i.id)).map(i=>i.rule).sort().join();
+t("坏镜头：演员表外角色、不存在场景、场景单、声音都被查出", xi==="K2,K7,K7,K8", xi);
+const Y=JSON.parse(JSON.stringify(D)); Y.items.push("C003|C|重复|x||"); t("重复编号报 K1", C.check(Y).issues.some(i=>i.rule==="K1"&&i.id==="C003"&&i.level==="错误"));
+t("复用矩阵：L001 出现在 ≥8 部短剧", C.matrix(D).rows.find(x=>x.id==="L001").n>=8);
+const f=C.toFountain(D,"SD002"); t("Fountain 场景头 EXT/EXT/INT", (f.match(/^(INT|EXT)\. .*/mg)||[]).join("|")==="EXT. 旧港码头|EXT. 山城梯坎|INT. 记忆之页书店");
+t("CSV 10 行（表头 + 9 镜头）", C.toCSV(D).split("\n").length===10);
+t("分镜文本解析去掉 WSG- 前缀", C.parseShotText("WSG-SB001-01 | WSG-L001 | WSG-C001，WSG-C002 | WSG-SND001 | 测试")[0]==="SB001-01|L001|C001,C002|SND001|测试");
+const files=[]; (function walk(p){ for(const x of fs.readdirSync(p)){ if(["node_modules",".venv","out",".git","screenshots"].includes(x)) continue; const q=path.join(p,x); fs.statSync(q).isDirectory()?walk(q):files.push(q);} })(path.join(__dirname,".."));
+const leak=files.filter(x=>/\.(js|html|md|py|css|json|svg|sh)$/.test(x)&&!/(core\.test\.js|_result\.json)$/.test(x)).filter(x=>/1[3-9]\d{9}|@163\.com|微信号/.test(fs.readFileSync(x,"utf8").replace(/data:image[^"]+/g,"")));
+t("仓库文件无手机号 / 163 邮箱 / 微信号", leak.length===0, leak.join());
+res.forEach(x=>console.log((x.ok?"PASS ":"FAIL ")+x.n+(x.info!==""?"  · "+x.info:""))); const pass=res.filter(x=>x.ok).length; console.log(pass+"/"+res.length);
+fs.writeFileSync(path.join(__dirname,"core_result.json"),JSON.stringify({pass,total:res.length,res},null,1)); process.exit(pass===res.length?0:1);

@@ -1,0 +1,13 @@
+{
+ "ok": true,
+ "clips": 5,
+ "duration_s": 15.0,
+ "clip3_meta": {
+  "chars": [],
+  "location": "WSG-L001",
+  "shot": "WSG-SB001-03",
+  "sound": "WSG-SND004"
+ },
+ "otio": "0.18.1",
+ "file_bytes": 9664
+}
