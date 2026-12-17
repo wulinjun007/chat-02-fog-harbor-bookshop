@@ -1,8 +1,64 @@
 {
- "url": "http://127.0.0.1:8762/",
- "pass": 17,
- "total": 17,
+ "url": "http://127.0.0.1:8781/",
+ "time": "2026-12-17T16:23:13.136Z",
+ "pass": 29,
+ "total": 29,
  "res": [
+  {
+   "name": "导航：7 个章节锚点都存在",
+   "ok": true,
+   "info": "7 links"
+  },
+  {
+   "name": "首屏数据：6,5,5,30,10,9",
+   "ok": true,
+   "info": "6,5,5,30,10,9"
+  },
+  {
+   "name": "两张 AI 图已加载（hero 1200 / board 900）",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "所有图片带 alt 属性",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "世界地图：5 个地点，点 L003 切换档案",
+   "ok": true,
+   "info": "WSG-L003旧港码头雾中船影、缆绳、水声感；可复用：远景轮廓、近景绳结默认声音WSG-SND003 旧港出现在短剧3 部SD002 SD006 SD010"
+  },
+  {
+   "name": "编号解剖：SB → WSG-SB001-03",
+   "ok": true,
+   "info": "WSG-SB-001-03"
+  },
+  {
+   "name": "编号解剖：A → WSG-A-C001-01",
+   "ok": true,
+   "info": "WSG-A-C001-01"
+  },
+  {
+   "name": "仓库调研：20 行排行 + 5 分类 + Top3",
+   "ok": true,
+   "info": "{\"rows\":20,\"cats\":5,\"spots\":3,\"firstTotal\":\"85\"}"
+  },
+  {
+   "name": "仓库行可展开，含可移植机制",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "风险筛选：高 3 项 / 全部 20 项",
+   "ok": true,
+   "info": "3/20"
+  },
+  {
+   "name": "设计基准：6 个 GitHub 参考 + 页脚链接",
+   "ok": true,
+   "info": ""
+  },
   {
    "name": "台账：2 处冲突",
    "ok": true,
@@ -11,7 +67,7 @@
   {
    "name": "台账卡片 65 张（全部类型）",
    "ok": true,
-   "info": 65
+   "info": "65"
   },
   {
    "name": "搜索「钥匙」命中 SP022 与 SD002",
@@ -21,15 +77,15 @@
   {
    "name": "L003 反查：条目 SD006、镜头 SB002-01 分开列出",
    "ok": true,
-   "info": "WSG-L003 · 旧港码头雾中船影、缆绳、水声感；可复用：远景轮廓、近景绳结引用：WSG-SND003被条目引用（6）：WSG-SP010、WSG-SP01"
+   "info": "WSG-L003 · 旧港码头雾中船影、缆绳、水声感；可复用：远景轮廓、近景绳结引用：WSG-SND003被条目引用（6）：WSG-SP010WSG-SP017"
   },
   {
-   "name": "两张 AI 图已加载",
+   "name": "冲突 = SP004 自愿 + C004 说法不一",
    "ok": true,
    "info": ""
   },
   {
-   "name": "冲突 = SP004 自愿 + C004 说法不一",
+   "name": "Tab 键盘方向键可切换（WAI-ARIA tabs）",
    "ok": true,
    "info": ""
   },
@@ -77,6 +133,11 @@
    "name": "axe WCAG A/AA 无违规",
    "ok": true,
    "info": ""
+  },
+  {
+   "name": "减少动效：内容直接可见且计数为终值",
+   "ok": true,
+   "info": "{\"opacity\":\"1\",\"count\":\"6\",\"stat\":\"30\"}"
   },
   {
    "name": "390px 宽无横向溢出",
